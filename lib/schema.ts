@@ -1,11 +1,15 @@
 import { preguntasFrecuentes } from "@/lib/faq";
 import { site } from "@/lib/site";
 
+const websiteId = `${site.siteUrl}/#website`;
+const legalServiceId = `${site.siteUrl}/#legalservice`;
+
 export function getStructuredData() {
   return [
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": websiteId,
       name: site.name,
       url: site.siteUrl,
       inLanguage: "es-VE",
@@ -15,9 +19,10 @@ export function getStructuredData() {
     {
       "@context": "https://schema.org",
       "@type": "LegalService",
+      "@id": legalServiceId,
       name: site.name,
       url: site.siteUrl,
-      inLanguage: "es-VE",
+      knowsLanguage: "es",
       description:
         "Asesoría jurídica en Valencia: divorcio, registro de empresas, protección familiar y trámites legales para venezolanos en el exterior.",
       telephone: site.whatsappDisplay,
@@ -48,16 +53,16 @@ export function getStructuredData() {
         "@type": "Person",
         name: site.lawyerFull,
         jobTitle: "Abogado",
-        worksFor: {
-          "@type": "LegalService",
-          name: site.name,
-        },
+        worksFor: { "@id": legalServiceId },
       },
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      "@id": `${site.siteUrl}/#faq`,
+      url: site.siteUrl,
       inLanguage: "es-VE",
+      isPartOf: { "@id": websiteId },
       mainEntity: preguntasFrecuentes.map((item) => ({
         "@type": "Question",
         name: item.question,
