@@ -16,9 +16,9 @@ const sourceSerif = Source_Serif_4({
   weight: ["400", "600", "700"],
 });
 
-const title = `Abogado en Valencia, Carabobo | ${site.name}`;
+const title = "Abogado y asesor jurídico en Valencia, Carabobo | González & Asociados";
 const description =
-  "Trámites legales en Valencia: divorcio, registro de empresas, protección familiar y asesoría jurídica. Atención a venezolanos en el exterior. Consulta por WhatsApp.";
+  "Asesoría jurídica, divorcios, registro de empresas y protección familiar en Valencia, Carabobo. Atención a venezolanos en el exterior. Escríbenos por WhatsApp.";
 
 export const metadata: Metadata = {
   title,
