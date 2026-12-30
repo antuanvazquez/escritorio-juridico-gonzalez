@@ -7,7 +7,7 @@ export const site = {
   location: "Valencia, Estado Carabobo",
   address: {
     street:
-      "Centro Comercial y Profesional Monte de Oca, Av. Monte de Oca, entre Vargas y Rondón, Oficina 222",
+      "Centro Comercial y Profesional Montes de Oca, Av. Montes de Oca, entre Vargas y Rondón, Oficina 222",
     area: "Centro de Valencia, Edo. Carabobo",
     locality: "Valencia",
     region: "Carabobo",
