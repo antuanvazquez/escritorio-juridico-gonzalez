@@ -1,11 +1,11 @@
-import { Calendar, Mail, MapPin, Phone } from "lucide-react";
+import { Calendar, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
-import { addressDisplay, site, whatsappUrl } from "@/lib/site";
+import { addressDisplay, hoursLines, site, whatsappUrl } from "@/lib/site";
 
 type Channel = {
   icon: typeof Phone;
   label: string;
-  value: string;
+  value: string | readonly string[];
   href?: string;
   external?: boolean;
 };
@@ -29,6 +29,11 @@ const channels: Channel[] = [
     icon: MapPin,
     label: "Oficina",
     value: addressDisplay,
+  },
+  {
+    icon: Clock,
+    label: "Horario",
+    value: hoursLines,
   },
   {
     icon: Calendar,
@@ -66,7 +71,13 @@ export function Contact() {
                       channel.href ? "truncate" : "leading-relaxed"
                     }`}
                   >
-                    {channel.value}
+                    {typeof channel.value === "string"
+                      ? channel.value
+                      : channel.value.map((line) => (
+                          <span key={line} className="block">
+                            {line}
+                          </span>
+                        ))}
                   </p>
                 </div>
               </>

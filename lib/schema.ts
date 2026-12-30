@@ -34,6 +34,12 @@ export function getStructuredData() {
         addressRegion: site.address.region,
         addressCountry: site.address.country,
       },
+      openingHoursSpecification: site.hours.map((h) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.dayOfWeek.map((day) => `https://schema.org/${day}`),
+        opens: h.opens,
+        closes: h.closes,
+      })),
       image: `${site.siteUrl}/og-image.jpg`,
       areaServed: [
         {

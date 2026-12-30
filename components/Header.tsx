@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { addressDisplay, site, whatsappUrl } from "@/lib/site";
+import { addressDisplay, hoursDisplay, site, whatsappUrl } from "@/lib/site";
 
 const navLinks = [
   { href: "#servicios", label: "Servicios" },
@@ -135,6 +135,7 @@ export function Footer() {
         </p>
         <div className="mt-4 space-y-1 text-sm leading-relaxed text-white/50">
           <p>{addressDisplay}</p>
+          <p>{hoursDisplay}</p>
           <p>{site.appointmentNote}</p>
           <p>
             <a
