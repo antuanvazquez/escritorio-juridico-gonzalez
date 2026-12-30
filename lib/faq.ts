@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { addressDisplay, site } from "@/lib/site";
 
 export const preguntasFrecuentes = [
   {
@@ -18,7 +18,7 @@ export const preguntasFrecuentes = [
   },
   {
     question: "¿Atienden consultas presenciales?",
-    answer: `Atendemos en ${site.location}. Las reuniones con el abogado requieren cita previa; escríbenos por WhatsApp al ${site.whatsappDisplay} para coordinar día y hora.`,
+    answer: `Atendemos en nuestra oficina: ${addressDisplay} Las reuniones con el abogado requieren cita previa; escríbenos por WhatsApp al ${site.whatsappDisplay} para coordinar día y hora.`,
   },
   {
     question: "¿Cómo agendo una consulta?",

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { site, whatsappUrl } from "@/lib/site";
+import { addressDisplay, site, whatsappUrl } from "@/lib/site";
 
 const navLinks = [
   { href: "#servicios", label: "Servicios" },
@@ -134,10 +134,11 @@ export function Footer() {
           {site.lawyer} · {site.location}
         </p>
         <div className="mt-4 space-y-1 text-sm leading-relaxed text-white/50">
+          <p>{addressDisplay}</p>
           <p>{site.appointmentNote}</p>
           <p>
             <a
-              href={`tel:${site.whatsapp}`}
+              href={`tel:+${site.whatsapp}`}
               className="transition hover:text-gold-light"
             >
               {site.whatsappDisplay}

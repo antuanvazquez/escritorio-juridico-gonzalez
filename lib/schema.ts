@@ -22,6 +22,13 @@ export function getStructuredData() {
         "Asesoría jurídica en Valencia: divorcio, registro de empresas, protección familiar y trámites legales para venezolanos en el exterior.",
       telephone: site.whatsappDisplay,
       email: site.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.address.street,
+        addressLocality: site.address.locality,
+        addressRegion: site.address.region,
+        addressCountry: site.address.country,
+      },
       image: `${site.siteUrl}/og-image.jpg`,
       areaServed: [
         {

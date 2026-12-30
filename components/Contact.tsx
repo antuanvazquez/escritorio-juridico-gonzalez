@@ -1,8 +1,16 @@
-import { Calendar, Mail, Phone } from "lucide-react";
+import { Calendar, Mail, MapPin, Phone } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
-import { site, whatsappUrl } from "@/lib/site";
+import { addressDisplay, site, whatsappUrl } from "@/lib/site";
 
-const channels = [
+type Channel = {
+  icon: typeof Phone;
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+};
+
+const channels: Channel[] = [
   {
     icon: Phone,
     label: "WhatsApp",
@@ -16,6 +24,11 @@ const channels = [
     value: site.email,
     href: `mailto:${site.email}`,
     external: false,
+  },
+  {
+    icon: MapPin,
+    label: "Oficina",
+    value: addressDisplay,
   },
   {
     icon: Calendar,
@@ -38,28 +51,50 @@ export function Contact() {
         />
 
         <div className="mt-10 space-y-3">
-          {channels.map((channel) => (
-            <a
-              key={channel.label}
-              href={channel.href}
-              {...(channel.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 transition hover:border-gold/30 hover:bg-white/8 sm:p-6"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gold/15">
-                <channel.icon className="h-5 w-5 text-gold-light" />
-              </div>
-              <div className="min-w-0 text-left">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/50">
-                  {channel.label}
-                </p>
-                <p className="mt-1 truncate text-sm font-medium text-white sm:text-base">
-                  {channel.value}
-                </p>
-              </div>
-            </a>
-          ))}
+          {channels.map((channel) => {
+            const content = (
+              <>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gold/15">
+                  <channel.icon className="h-5 w-5 text-gold-light" />
+                </div>
+                <div className="min-w-0 text-left">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                    {channel.label}
+                  </p>
+                  <p
+                    className={`mt-1 text-sm font-medium text-white sm:text-base ${
+                      channel.href ? "truncate" : "leading-relaxed"
+                    }`}
+                  >
+                    {channel.value}
+                  </p>
+                </div>
+              </>
+            );
+            const cardClass =
+              "flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5 sm:p-6";
+
+            if (!channel.href) {
+              return (
+                <div key={channel.label} className={cardClass}>
+                  {content}
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={channel.label}
+                href={channel.href}
+                {...(channel.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className={`${cardClass} transition hover:border-gold/30 hover:bg-white/8`}
+              >
+                {content}
+              </a>
+            );
+          })}
         </div>
 
         <p className="mt-8 text-center text-xs leading-relaxed text-white/40 sm:text-sm">
